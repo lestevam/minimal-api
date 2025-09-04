@@ -1,0 +1,118 @@
+### Extension REST Client
+@hostname = http://localhost:5244
+@token = ""
+
+#### Administradores ####################################
+
+### Login Adm
+# @name login
+POST {{hostname}}/login
+User-Agent: rest-client
+Accept-Language: en-GB,en-US;q=0.8,en;q=0.6,zh-CN;q=0.4
+Content-Type: application/json
+
+{
+    "Email": "adm@teste.com",
+    "Senha": "123456"
+}
+
+
+### Login User
+# @name login
+POST {{hostname}}/login
+User-Agent: rest-client
+Accept-Language: en-GB,en-US;q=0.8,en;q=0.6,zh-CN;q=0.4
+Content-Type: application/json
+
+{
+    "Email": "luiz@teste.com",
+    "Senha": "123123"
+}
+
+
+### Obter todos Administradores
+    
+@token = {{login.response.body.token}}
+GET {{hostname}}/administradores
+User-Agent: rest-client
+Accept-Language: en-GB,en-US;q=0.8,en;q=0.6,zh-CN;q=0.4
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+### Obter administrador por ID
+@token = {{login.response.body.token}}
+GET {{hostname}}/administradores/1
+User-Agent: rest-client
+Accept-Language: en-GB,en-US;q=0.8,en;q=0.6,zh-CN;q=0.4
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+### Cadastrar administrador 
+@token = {{login.response.body.token}}
+POST {{hostname}}/administradores
+User-Agent: rest-client
+Accept-Language: en-GB,en-US;q=0.8,en;q=0.6,zh-CN;q=0.4
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "Email": "luiz@teste.com",
+    "Senha": "123123",
+    "Perfil": "Editor"
+}
+
+
+### Veiculos ############################################
+
+###Adicionar um novo veículo
+@token = {{login.response.body.token}}
+POST {{hostname}}/veiculos
+User-Agent: rest-client
+Accept-Language: en-GB,en-US;q=0.8,en;q=0.6,zh-CN;q=0.4
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "Nome": "T6",
+    "Marca": "JAC",
+    "Ano": 2016
+}
+
+### Obter todos os veículos
+@token = {{login.response.body.token}}
+GET {{hostname}}/veiculos?pagina=2
+User-Agent: rest-client
+Accept-Language: en-GB,en-US;q=0.8,en;q=0.6,zh-CN;q=0.4
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+
+### Obter Veiculo por ID
+@token = {{login.response.body.token}}
+GET {{hostname}}/veiculos/10
+User-Agent: rest-client
+Accept-Language: en-GB,en-US;q=0.8,en;q=0.6,zh-CN;q=0.4
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+### Atualizar Veiculo
+@token = {{login.response.body.token}}
+PUT {{hostname}}/veiculos/10
+User-Agent: rest-client
+Accept-Language: en-GB,en-US;q=0.8,en;q=0.6,zh-CN;q=0.4
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "Nome": "Tiggo8",
+    "Marca": "Cherry",
+    "Ano": 2023
+}
+
+### Remover Veiculo Por Id
+@token = {{login.response.body.token}}
+DELETE {{hostname}}/veiculos/12
+User-Agent: rest-client
+Accept-Language: en-GB,en-US;q=0.8,en;q=0.6,zh-CN;q=0.4
+Content-Type: application/json
+Authorization: Bearer {{token}}
