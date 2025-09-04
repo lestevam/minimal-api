@@ -88,6 +88,13 @@ public class Startup
                 };
             });
 
+        services.AddCors(options => {
+            options.AddDefaultPolicy(builder =>
+            {
+                builder.AllowAnyOrigin().AllowAnyMethod().AllowAnyHeader();
+            });
+        });
+
         services.AddAuthorization();
     }
 
